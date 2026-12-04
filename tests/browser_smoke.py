@@ -55,7 +55,27 @@ def main():
                 page.select_option('#day-station','vancouver')
                 assert page.locator('#day-photo-place').input_value()==''
                 page.screenshot(path=str(screenshots / "daylight.png"), full_page=True)
+                first_day=page.locator("#day-date").get_attribute("min")
+                last_day=page.locator("#day-date").get_attribute("max")
+                if first_day <= "2026-12-09" <= last_day:
+                    page.fill("#day-date","2026-12-09")
+                    assert "8:57" in page.inner_text("#day-sunrise")
+                selected=page.input_value("#day-date")
+                expected=f"tide_station=vancouver&date={selected}#photography"
+                assert expected in page.get_attribute("#day-photo-sky","href")
+                page.select_option("#day-near","120")
                 page.locator("#night-mode").click()
+                page.wait_for_selector("#results:visible")
+                assert page.input_value("#station")=="vancouver"
+                assert page.input_value("#from")==selected
+                assert page.input_value("#near")=="120"
+                assert expected in page.get_attribute("#night-photo-sky","href")
+                page.select_option("#near","60")
+                page.fill("#from",first_day)
+                page.click("#day-mode")
+                assert page.input_value("#day-date")==first_day
+                assert page.input_value("#day-near")=="60"
+                page.click("#night-mode")
                 page.wait_for_selector("#results:visible")
                 page.select_option("#station","halifax")
                 first=page.locator("#from").get_attribute("min")
@@ -69,6 +89,8 @@ def main():
                     assert count==11
                     assert "22%" in page.locator("#rows tr").first.inner_text()
                 page.locator("#rows button").first.click()
+                low_day=page.locator("#rows button").first.inner_text()
+                assert f"tide_station=halifax&date={low_day}#photography" in page.get_attribute("#chosen-sky","href")
                 if checks_launch_month: assert "10:08" in page.locator("#chosen").inner_text()
                 page.select_option("#below","below")
                 assert page.locator("#rows tr").count() <= count
@@ -81,6 +103,13 @@ def main():
                 page.set_viewport_size({"width":390,"height":844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"))
+                page.set_viewport_size({"width":320,"height":800})
+                page.goto(url+"?mode=day&day_station=vancouver&day_date=2035-01-01")
+                page.wait_for_selector("#day-warning:visible")
+                assert page.input_value("#day-date")=="2035-01-01"
+                assert "Official predictions cover" in page.inner_text("#day-warning")
+                assert page.is_hidden("#day-results")
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, source data, interactive filters, CSV and mobile layout")

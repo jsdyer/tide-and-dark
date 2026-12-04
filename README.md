@@ -56,3 +56,9 @@ Date, tide and sky calculations stay in the browser; named coastal selections ar
 `web/photo-places.mjs` contains Peggy’s Cove / Peggys Point and Stanley Park / approximate centre, with official coordinate-source links. They use Halifax and Vancouver Harbour, respectively, as clearly labelled regional tide references. **Halifax tide predictions are not Peggy’s Cove tide predictions.** Local tide timing, height, wind and wave exposure can differ. Selecting another CHS station clears the photography preset; it never relabels a station prediction as a beach measurement.
 
 The daylight computation uses the selected photography coordinates while official extrema retain their original station, chart datum and dates. Nightfinder links carry the shared `photo_place` ID and selected date, with cloud forecasts requested there on demand. Saved coastal selections retain the current date rather than restoring an obsolete forecast date. Existing daily official-tide and monthly independent-model schedules are unchanged; no new API key or Worker update is needed.
+
+## Local clocks and linked plans
+
+Switching planners carries the reference station, date and time allowance around low tide. The night model uses the station coordinates even when the daylight view has a scenic preset. A date outside either edition stays visible with a coverage warning. Nightfinder links pass the date with either the daylight preset or the reference station ID (`tide_station`). Keep those IDs and coordinates aligned with Nightfinder when adding stations.
+
+For the stations in the Vancouver time zone, the app applies [B.C.’s permanent Pacific time rule](https://news.gov.bc.ca/releases/2026AG0013-000209) from 10:00 UTC on March 8, 2026. This keeps local clocks and the grouping of tides by day correct on browsers with older time-zone data. Earlier dates retain the historical rules. CSV timestamps remain UTC.

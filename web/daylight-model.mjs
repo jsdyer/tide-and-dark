@@ -1,5 +1,11 @@
-export function dayAt(ms,zone){return new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(ms)}
-export function localNoon(day,zone){const guess=Date.parse(day+'T12:00:00Z');const hour=+new Intl.DateTimeFormat('en-CA',{timeZone:zone,hourCycle:'h23',hour:'2-digit'}).format(guess);return guess+(12-hour)*3600000}
+import {clockZone,localDay as dayAt} from './planning.mjs';
+export {dayAt};
+export function durationText(ms) {
+  if(!Number.isFinite(ms)||ms<0)return 'Unavailable';
+  const minutes=Math.round(ms/60000);
+  return Math.floor(minutes/60)+'h '+minutes%60+'m';
+}
+export function localNoon(day,zone){const guess=Date.parse(day+'T12:00:00Z');const hour=+new Intl.DateTimeFormat('en-CA',{timeZone:clockZone(zone,guess),hourCycle:'h23',hour:'2-digit'}).format(guess);return guess+(12-hour)*3600000}
 export function daylight(station,day,sun){const times=sun.getTimes(new Date(localNoon(day,station.zone)),station.lat,station.lon);return {sunrise:+times.sunrise,sunset:+times.sunset,dawn:+times.dawn,dusk:+times.dusk}}
 export function dailyEvents(station,day){return station.events.filter(e=>dayAt(Date.parse(e.time),station.zone)===day)}
 export function daylightWindows(station,day,sun,minutes=60,skyLocation=station){const light=daylight(skyLocation,day,sun);if(!Number.isFinite(light.sunrise)||!Number.isFinite(light.sunset))return [];return dailyEvents(station,day).filter(e=>e.kind==='low').map(e=>{const t=Date.parse(e.time);return {low:e,start:Math.max(light.sunrise,t-minutes*60000),end:Math.min(light.sunset,t+minutes*60000)}}).filter(w=>w.end>w.start)}

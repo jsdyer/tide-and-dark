@@ -1,10 +1,7 @@
+import {localDay} from './planning.mjs';
+export {localDay};
 export const STEP = 5;
 const degrees=180/Math.PI;
-export function localDay(date,zone) {
-  const parts=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:zone}).formatToParts(date);
-  const pick=k=>parts.find(p=>p.type===k).value;
-  return [pick('year'),pick('month'),pick('day')].join('-');
-}
 export function evaluate(station,low,filter,solar) {
   const samples=[];
   for(let offset=-filter.near;offset<=filter.near;offset+=STEP) {
