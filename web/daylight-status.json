@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "retrieved": "2026-12-18T15:20:19Z",
-  "start": "2026-12-17T00:00:00Z",
-  "through": "2027-01-02T00:00:00Z",
+  "retrieved": "2026-12-19T10:57:17Z",
+  "start": "2026-12-18T00:00:00Z",
+  "through": "2027-01-03T00:00:00Z",
   "source": "Canadian Hydrographic Service IWLS wlp-hilo",
   "stations": 7,
-  "records": 417
+  "records": 416
 }
