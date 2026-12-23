@@ -9,4 +9,5 @@ header h1{display:flex;align-items:center;gap:.55rem;font-size:clamp(2.1rem,4.7v
 header h1:before{content:"";width:1.2em;height:1.2em;flex:none;background:url(./mark.svg) center/contain no-repeat}
 header p{font-size:clamp(1rem,1.5vw,1.12rem)}
 .mode-switch{margin:.1rem 0 .7rem}
+#wharf-plan img{display:block;width:100%;height:auto;margin:0 0 1rem}
 @media(max-width:580px){.mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.mode-switch button{padding:.5rem;white-space:normal;line-height:1.3}}

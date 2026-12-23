@@ -19,6 +19,12 @@ The full required CHS attribution and no-navigation notice is prominently displa
 
 SunCalc calculates sunrise/sunset at each CHS station, or at the selected photography preset coordinates. ECCC city weather is fetched directly from [MSC GeoMet](https://api.weather.gc.ca/collections/citypageweather-realtime) only after the weather button is selected. The observing-station name and timestamp are shown; observations can be inland or at an airport and are not shoreline measurements. Older observations are flagged. Issued forecast times and periods remain visible; weather is never stretched to the multiweek tide horizon. Weather Window opens at the station coordinates for more regional alerts and air quality.
 
+### Same wharf, different tide
+
+[Plan two evening photographs](https://coolcode.ca/tide-and-dark/?mode=day&day_station=halifax#same-wharf) from the selected local date through the last selectable day of the CHS edition. Choose any daylight station. Each visit uses the same offset before the displayed sunset, in five-minute steps from 15 to 90 minutes. The planner keeps future daylight shots within 30 minutes of a future high and low on different days, choosing the pair with the smallest worst timing difference. The daily low-tide interval control applies only to the single-day view.
+
+Heights are shown at the CHS events only. Each Nightfinder link uses the visit date and the selected sky location. A photography preset changes sunset calculations while the station remains the tide reference. If no pair fits, try an earlier start date or check the next edition.
+
 ## Independent dark-sky model: data and interpretation
 
 Hart-Davis, Michael G., Denise Dettmering and Florian Seitz (2022), [TICON-3, PANGAEA](https://doi.org/10.1594/PANGAEA.951610), CC BY 4.0. This project selects seven coastal gauge records and transforms twelve published amplitudes and Greenwich phase lags into an independent series using UTide. The retained lines are M2, S2, N2, K2, K1, O1, P1, Q1, M4, MS4, MN4 and M6. Sea-level offsets use a harmonic mean of zero. A chart datum or an actual beach elevation is needed to infer an absolute water level. Historical gauge record dates and the calculated prediction period are shown separately. Dataset transformations and any errors belong to this project.

@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import json
 import os
 import shutil
 import tempfile
@@ -110,6 +111,38 @@ def main():
                 assert "Official predictions cover" in page.inner_text("#day-warning")
                 assert page.is_hidden("#day-results")
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                edition=json.loads((ROOT / "dist/daylight.json").read_text())
+                page.clock.set_fixed_time(edition["retrieved"])
+                page.goto(url+"?mode=day&day_station=halifax#same-wharf")
+                page.wait_for_selector("#same-wharf[open]")
+                assert "America/Halifax" in page.inner_text("#wharf-plan")
+                for width in [320,1280]:
+                    page.set_viewport_size({"width":width,"height":900})
+                    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                    page.locator("#same-wharf").screenshot(path=str(screenshots/f"wharf-{width}.png"))
+                visits=page.locator("#wharf-plan article")
+                if visits.count():
+                    assert visits.count()==2
+                    for card in visits.all():
+                        sketch=card.locator("img")
+                        sketch.scroll_into_view_if_needed()
+                        sketch.evaluate("img => img.decode()")
+                        kind="high" if "High tide" in card.inner_text() else "low"
+                        assert sketch.get_attribute("src")==f"./assets/wharf-{kind}.webp"
+                        assert sketch.get_attribute("alt")
+                    assert "Low tide" in page.inner_text("#wharf-plan")
+                    assert "High tide" in page.inner_text("#wharf-plan")
+                    for link in visits.locator("a").all():
+                        assert "tide_station=halifax&date=" in link.get_attribute("href")
+                else:
+                    assert "No matching future pair" in page.inner_text("#wharf-plan")
+                page.fill("#day-date",last_day)
+                assert "No matching future pair" in page.inner_text("#wharf-plan")
+                assert visits.count()==0
+                page.clock.set_fixed_time(edition["through"])
+                page.reload()
+                page.wait_for_selector("#same-wharf[open]")
+                assert "fresh tide edition" in page.inner_text("#wharf-plan")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, source data, interactive filters, CSV and mobile layout")
