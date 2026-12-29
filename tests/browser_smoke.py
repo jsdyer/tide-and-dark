@@ -53,11 +53,15 @@ def main():
                 page.wait_for_selector("#day-tides tr")
                 assert page.locator("#day-mode").get_attribute("aria-pressed") == "true"
                 assert page.locator("#day-sunrise").inner_text() != "—"
+                page.select_option("#day-station", "yarmouth")
+                assert page.get_attribute('#tide-dial','href') == '/tide-and-dark/tidedial/?station=00365#lookup'
                 page.select_option("#day-station", "vancouver")
+                assert page.get_attribute('#tide-dial','href') == '/tide-and-dark/tidedial/?station=07735&at=2026-12-18T10:00Z'
                 assert "America/Vancouver" in page.locator("#day-source").inner_text()
                 assert "lat=" in page.locator("#day-weather-link").get_attribute("href")
                 page.select_option('#day-photo-place','peggys-cove')
                 assert page.locator('#day-station').input_value()=='halifax'
+                assert '?station=00490&' in page.get_attribute('#tide-dial','href')
                 assert 'not a prediction for Peggy' in page.locator('#day-photo-note').inner_text()
                 assert 'Peggy' in page.locator('#day-light-place').inner_text()
                 assert 'Halifax' in page.locator('#day-tide-place').inner_text()

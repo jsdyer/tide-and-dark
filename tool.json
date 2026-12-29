@@ -1,6 +1,6 @@
 {
   "title": "Tide & Dark",
-  "description": "Compare predicted tide drops at seven Canadian stations. Plan daylight or dark-sky photography near low tide.",
+  "description": "Compare tide drops at seven Canadian stations, plan coastal photography around low tide or build a printable tide clock.",
   "category": "field-kit",
   "icon": "moon-star",
   "tags": [
@@ -14,7 +14,21 @@
     "Bay of Fundy",
     "high tide",
     "low tide",
-    "tide heights"
+    "tide heights",
+    "Tide Dial",
+    "tidedial",
+    "tides",
+    "tide clock",
+    "CHS",
+    "IWLS",
+    "Canadian Hydrographic Service",
+    "build HAT",
+    "Raspberry Pi",
+    "LEGO",
+    "SPIKE",
+    "Python",
+    "paper clock",
+    "maker"
   ],
   "id": "tide-and-dark",
   "url": "/tide-and-dark/",
@@ -23,7 +37,7 @@
   "source": "https://github.com/jsdyer/tide-and-dark",
   "data_info": {
     "mode": "mixed",
-    "detail": "CHS official tide predictions refresh daily for seven coastal stations. SunCalc provides daylight; optional ECCC weather is retrieved on request. The independent TICON-3 dark-sky tide model remains available.",
+    "detail": "Canadian Hydrographic Service predictions, SunCalc, optional ECCC weather and an independent TICON-3 model. Tide Dial is for non-commercial learning only. Never use it for navigation.",
     "cadence": "Daily official tide predictions; monthly independent model",
     "probes": [
       {

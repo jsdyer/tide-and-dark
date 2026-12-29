@@ -9,6 +9,7 @@ For dark-sky photography: Select a starting date, twilight threshold, maximum il
 <!-- coolcode:guide -->
 How far can the tide fall? The largest predicted drop starting December 28, 2026 was 7.329 m at Saint John and 1.675 m at Halifax. Try another pair or check each high and the low that followed. Choose a coastal station and date in daylight mode to compare official tide predictions with sunrise and sunset. Current weather is fetched only when requested and is labelled separately from the selected tide date. Switch to dark-sky photography for the independent long-range tide model and Moon filters; the two modes use different height datums.
 Peggy’s Cove and Stanley Park photography presets link to golden/blue-hour, Moon and cloud-aware sessions in Nightfinder. Named coastal selections can be saved locally. The tide reference is labelled separately from the photography coordinates.
+Choose Halifax or Vancouver to replay the tide clock on December 18, 2026. The dial uses a separate saved forecast. Other stations open the date picker with the CHS station number filled in. Choose **Load predictions** to request those dates directly from CHS.
 <!-- /coolcode:guide -->
 
 ## High to next low
@@ -76,3 +77,14 @@ The daylight computation uses the selected photography coordinates while officia
 Switching planners carries the reference station, date and time allowance around low tide. The night model uses the station coordinates even when the daylight view has a scenic preset. A date outside either edition stays visible with a coverage warning. Nightfinder links pass the date with either the daylight preset or the reference station ID (`tide_station`). Keep those IDs and coordinates aligned with Nightfinder when adding stations.
 
 For the stations in the Vancouver time zone, the app applies [B.C.’s permanent Pacific time rule](https://news.gov.bc.ca/releases/2026AG0013-000209) from 10:00 UTC on March 8, 2026. This keeps local clocks and the grouping of tides by day correct on browsers with older time-zone data. Earlier dates retain the historical rules. CSV timestamps remain UTC.
+
+## Tide Dial section
+
+[Open Tide Dial](https://coolcode.ca/tide-and-dark/tidedial/) · [Source, inputs and refresh instructions](merged/tidedial/README.md) · [Original revision](https://github.com/jsdyer/tidedial/tree/0b8d3272e9568021a3e61d874466d6b5bbf98e8e)
+
+Maintain this section in `merged/tidedial/`. The host build runs its offline build before publishing both tools together. Existing URLs under `/tidedial/` redirect to the same relative paths in the section. Keep its original counter ID, saved settings and data filenames so Tide & Dark can report the two sections separately and together. The archived repository holds earlier commits. This section has no scheduled collector.
+
+```sh
+(cd merged/tidedial && node --test tests/*.test.mjs && python3 -m unittest discover -s tests && python3 scripts/build.py && python3 tests/browser_smoke.py)
+python3 scripts/build.py
+```

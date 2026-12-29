@@ -1,0 +1,16 @@
+{
+  "id": "tidedial",
+  "title": "Tide Dial",
+  "description": "Preview a Halifax or Vancouver tide clock, print the face and drive a pointer with a Raspberry Pi.",
+  "category": "projects",
+  "tags": ["tides", "tide clock", "Halifax", "Vancouver", "CHS", "IWLS", "high tide", "low tide", "Canadian Hydrographic Service", "build HAT", "Raspberry Pi", "LEGO", "SPIKE", "Python", "paper clock", "maker"],
+  "icon": "cpu",
+  "url": "/tidedial/",
+  "source": "https://github.com/jsdyer/tidedial",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "mixed",
+    "detail": "Use a saved clock plan or request Canadian Hydrographic Service high and low predictions for another date or station. For non-commercial learning only. Never use for navigation."
+  }
+}

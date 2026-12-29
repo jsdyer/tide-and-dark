@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 from urllib.parse import urlsplit
 
@@ -117,6 +119,10 @@ def build(root=ROOT):
         index.write_text(page, encoding="utf-8")
         version_assets(stage)
         (stage / ".nojekyll").touch()
+        if root == ROOT and tool["id"] == "tide-and-dark":
+            section = root / "merged/tidedial"
+            subprocess.run([sys.executable, "scripts/build.py"], cwd=section, check=True)
+            shutil.copytree(section / "dist", stage / "tidedial")
         if output.exists():
             shutil.rmtree(output)
         shutil.copytree(stage, output)
