@@ -1,0 +1,72 @@
+header{padding-block:.62rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem}
+header h1{font-size:clamp(1.75rem,4vw,2.75rem);margin:0;order:-1}
+header nav{gap:1rem;border:0;margin:0;padding:0}
+#main{padding-top:.65rem}
+.mode-switch{margin:0}
+.jump-plan{display:inline-block;font-size:.94rem;font-weight:650;padding:.56rem 0}
+#plan,#chs,#falls{scroll-margin-top:3.35rem}
+#falls{background:var(--surface);border:1px solid var(--line);border-radius:.8rem;margin:0;padding:.9rem 1.2rem;max-width:56rem}
+#falls summary{cursor:pointer}
+#falls>summary{font:600 clamp(1.45rem,3.9vw,2rem)/1.15 Georgia,serif;color:#18354a;letter-spacing:-.03em}
+.fall-title,.fall-actions{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.6rem 0;flex-wrap:wrap}
+.fall-title{font-size:1rem}
+#falls select{min-width:0;width:100%;max-width:100%;font-size:1rem;font-weight:650;padding:.45rem;border-color:#88a4ad}
+#falls #fall-date{width:auto;max-width:100%}
+#tide-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;font-variant-numeric:tabular-nums}
+#tide-bars>div{border-radius:.55rem;background:#e7f2f3;overflow:hidden;text-align:center;color:#16374c;min-width:0;padding-bottom:.6rem}
+#tide-bars strong{display:block;font:600 clamp(1.55rem,4vw,2.2rem)/1.2 Georgia,serif;margin:.4rem 0}
+#tide-bars span,#tide-bars b{display:block;margin-top:.24rem;font-size:.92rem;line-height:1.25}
+.pier{position:relative;height:8.8rem;overflow:hidden;isolation:isolate;background:linear-gradient(to bottom,#f5daa1,#faecc8 var(--drop),#28b1b2 var(--drop),#13556b 100%);border-top:2px dashed #37587a}
+.pier::before{content:"";position:absolute;left:16%;top:0;height:100%;width:11%;box-shadow:0 0 0 2px #172d46;
+ background:repeating-linear-gradient(to bottom,#fff7df 0 9px,#b4442e 9px 18px)}
+.pier::after{content:"";position:absolute;top:var(--drop);left:0;right:0;bottom:0;background:repeating-radial-gradient(ellipse at 80% 0,#d4ffff36 0 1px,transparent 2px 13px),linear-gradient(180deg,#18a8afa6,#13556bd1);border-top:3px solid #0d6e79}
+#fall-answer{font-weight:750;color:#174262;text-align:center;font-size:clamp(1.08rem,3vw,1.5rem);margin:.6rem 0;line-height:1.18}
+#falls .hint{margin:.45rem 0}
+#fall-proof{border-top:1px solid var(--line);padding-top:.45rem}
+#fall-proof summary,.fall-actions a{font-weight:650}
+#falls .fall-actions button{color:#fff;background:#18435e}
+#fall-source p{padding:.5rem;background:#e6f2f0}
+#fall-source a{font-weight:700}
+@media(min-width:65rem){
+ #day-planner:has(#falls[open]){display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);column-gap:1.3rem;align-items:start}
+ #day-planner:has(#falls[open])>*{grid-column:1/-1}
+ #day-planner:has(#falls[open]) #falls{grid-column:1;grid-row:1/4}
+ #day-planner:has(#falls[open]) #plan{grid-column:2;grid-row:1;margin:0}
+ #day-planner:has(#falls[open])>.hint{grid-column:2}
+ #day-planner:has(#falls[open]) .jump-plan{display:none}
+ #plan .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #plan .controls label{min-width:0}
+ #plan select,#plan input{min-width:0;width:100%}
+}
+@media(max-width:44rem){
+ header nav{font-size:.82rem;width:100%}
+ #main{width:calc(100% - 1.35rem)}
+ #falls{padding:.76rem}
+ #tide-bars{gap:.45rem}
+ #tide-bars b,#tide-bars span{font-size:.82rem}
+ .pier{height:6.7rem}
+ #falls .hint,.fall-title,.fall-actions,#fall-proof{font-size:.86rem;line-height:1.35}
+ #falls select{padding:.25rem;font-size:.92rem}
+ .fall-title{gap:.2rem}
+ .fall-actions{gap:.22rem}
+ #falls .fall-actions button{padding:.4rem .48rem;font-size:.87rem}
+ #falls .fall-actions a{padding-block:.6rem}
+ .mode-switch button{font-size:.89rem}
+ #tide-bars strong{font-size:1.4rem}
+}
+@media(max-width:360px){
+ #falls{padding:.56rem}
+ #falls>summary{font-size:1.24rem}
+ #falls select{font-size:.84rem}
+ #falls .fall-actions button,.fall-actions,.fall-title{font-size:.79rem}
+}
+
+#fall-live[hidden]{display:none}
+#falls select{white-space:nowrap;text-overflow:ellipsis}
+#falls .fall-title{line-height:1.18}
+#tide-bars select{padding-inline:.27rem}
+#fall-source p{overflow-wrap:anywhere}
+@media(max-width:370px){
+ #falls .fall-title strong{font-size:.79rem}
+ #tide-bars span{font-size:.78rem}
+}

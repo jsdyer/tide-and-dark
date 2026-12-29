@@ -7,9 +7,17 @@ Choose Halifax Harbour, Yarmouth, Saint John Harbour, Point Atkinson, Vancouver 
 For dark-sky photography: Select a starting date, twilight threshold, maximum illuminated Moon fraction and time around a modeled low. You can also require the Moon to be below the local horizon. Select a match for five-minute sky conditions, download the results with timezone-independent timestamps or share the view by copying its URL.
 
 <!-- coolcode:guide -->
-Choose a coastal station and date in daylight mode to compare official tide predictions with sunrise and sunset. Current weather is fetched only when requested and is labelled separately from the selected tide date. Switch to dark-sky photography for the independent long-range tide model and Moon filters; the two modes use different height datums.
+How far can the tide fall? The largest predicted drop starting December 28, 2026 was 7.329 m at Saint John and 1.675 m at Halifax. Try another pair or check each high and the low that followed. Choose a coastal station and date in daylight mode to compare official tide predictions with sunrise and sunset. Current weather is fetched only when requested and is labelled separately from the selected tide date. Switch to dark-sky photography for the independent long-range tide model and Moon filters; the two modes use different height datums.
 Peggy’s Cove and Stanley Park photography presets link to golden/blue-hour, Moon and cloud-aware sessions in Nightfinder. Named coastal selections can be saved locally. The tide reference is labelled separately from the photography coordinates.
 <!-- /coolcode:guide -->
+
+## High to next low
+
+[Saint John and Halifax](https://coolcode.ca/tide-and-dark/?falls=saint-john,halifax&high=2026-12-28#falls) use the same vertical scale. The December 28 predictions put Saint John at 8.101 m at 15:00 and 0.772 m at 21:21. Halifax went from 1.803 m at 11:05 to 0.128 m at 18:02. All times are local. [Vancouver and Victoria](https://coolcode.ca/tide-and-dark/?falls=vancouver,victoria&high=2026-12-28#falls) show why the low can fall on the next day. Use the date of the high. Compare differences within stations because chart datums are local.
+
+This example retains two weeks of results calculated from the [December 28 CHS capture](https://github.com/jsdyer/tide-and-dark/blob/094a48eea0539cff58db610d512bdc63845d0ed5/web/daylight.json) after the planner rolls forward. The daylight planner also calculates the largest predicted fall for the selected date from its own current edition. Only adjacent high and low events are used. The largest complete fall starting that day wins, with the earlier high breaking ties. No hourly levels are interpolated. The diagram aligns high water and compares vertical change in metres. Weather can alter actual levels. Never use this for navigation or shoreline access.
+
+To reproduce the pinned comparison, download the cited file as December.json, then run `node scripts/winter.mjs December.json > /tmp/winter.json` and `cmp web/winter.json /tmp/winter.json`. The original must stay fixed for saved links. The daily update only replaces the separate rolling data. To add a preset, select two distinct IDs from the winter capture in the `pairs` list in `web/falls.mjs`.
 
 ## Official daylight planner
 

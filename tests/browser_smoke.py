@@ -32,6 +32,22 @@ def main():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 url=f"http://127.0.0.1:{server.server_port}/example-tool/"
                 page.goto(url)
+                page.wait_for_selector('#fall-live')
+                assert page.inner_text('#fall-answer') == '5.654 m more at Saint John'
+                page.set_viewport_size({"width":320,"height":844})
+                assert page.locator('#next-fall').bounding_box()['y'] < 690
+                page.press('#next-fall','Enter')
+                assert '(+1 day)' in page.inner_text('#fall-b')
+                page.select_option('#fall-date','2027-01-01')
+                page.goto(url+page.get_attribute('#share-fall','href'))
+                page.wait_for_selector('#fall-live')
+                assert page.input_value('#fall-left')=='vancouver'
+                assert page.input_value('#fall-date')=='2027-01-01'
+                page.click('#fall-proof summary')
+                assert '3.269 m' in page.inner_text('#fall-source')
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.goto(url)
+                page.set_viewport_size({"width":1280,"height":1000})
                 page.wait_for_function("document.querySelector('#day-date').min !== ''")
                 page.fill("#day-date", page.locator("#day-date").get_attribute("min"))
                 page.wait_for_selector("#day-tides tr")

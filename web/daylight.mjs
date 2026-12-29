@@ -1,3 +1,4 @@
+import {falls,summary} from './falls-model.mjs';
 import {clockZone,skyLink,registerPlanner,switchPlanner} from './planning.mjs';
 import {photoPair,dayAt,durationText,daylight,dailyEvents,daylightWindows,snapshotState,weatherSummary,readSavedCoasts} from './daylight-model.mjs';
 import {photoPlaces} from './photo-places.mjs';
@@ -36,6 +37,8 @@ function receiveNight(selection){
 function render(){station=data.stations.find(s=>s.id===$('day-station').value);if(!station)return;const day=$('day-date').value,near=+$('day-near').value,state=snapshotState(data);$('day-source').textContent='Official CHS predictions · retrieved '+new Date(data.retrieved).toLocaleString('en-CA',{timeZone:clockZone(station.zone,Date.parse(data.retrieved))})+' · '+station.zone;const outside=!day||!$('day-date').validity.valid;$('day-results').hidden=outside;$('day-warning').hidden=state==='current'&&!outside;$('day-warning').textContent=outside?'Official predictions cover '+$('day-date').min+' to '+$('day-date').max+'. Choose a date in that range or use the independent dark-sky model.':state==='expired'?'This official prediction capture has expired. The saved dates can still be inspected; current planning requires a refreshed capture.':state==='old'?'These predictions were retrieved more than 48 hours ago. Check the current official tide tables.':'';syncLinks(day,near);
  renderWharf(day,outside,state);
  if(outside)return;
+ const fall=falls(station).get(day);
+ $('daily-drop').textContent=fall?'Largest predicted fall starting on '+day+' · '+summary(fall,station.zone):summary(null);
  const sky=place()||station,light=daylight(sky,day,window.SunCalc);$('day-sunrise').textContent=clock(light.sunrise);$('day-sunset').textContent=clock(light.sunset);$('day-length').textContent=durationText(light.sunset-light.sunrise);
  const windows=daylightWindows(station,day,window.SunCalc,near,sky);$('day-windows').replaceChildren(...windows.map(w=>{const c=el('article',undefined,'card');c.append(el('h3',clock(w.start)+' – '+clock(w.end)),el('p','Daylight within '+near+' minutes of the predicted low.'),el('p','Low at '+clock(Date.parse(w.low.time))+' · '+w.low.height.toFixed(2)+' m above chart datum','hint'));return c}));if(!windows.length)$('day-windows').textContent='No overlap between daylight and the chosen interval around a predicted low. Try another day or a wider interval.';
  $('day-tides').replaceChildren(...dailyEvents(station,day).map(e=>{const tr=el('tr');tr.append(el('td',e.kind==='low'?'Low':e.kind==='high'?'High':'Extremum'),el('td',clock(Date.parse(e.time))),el('td',e.height.toFixed(2)+' m'),el('td',e.quality==='1'?'Source QC: good':e.quality==='2'?'Source QC: not evaluated':'Source QC: '+(e.quality||'unknown')));return tr}));

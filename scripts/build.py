@@ -102,6 +102,17 @@ def build(root=ROOT):
             page = page.replace(placeholder, markup if on_coolcode else "")
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
+        if '<!-- winter -->' in page:
+            source = stage / 'winter.json'
+            archive = json.loads(source.read_text(encoding='utf-8'))
+            if len(archive['days']) != 14 or len(archive['stations']) != 7:
+                raise ValueError('Incomplete winter comparison')
+            page = page.replace('<!-- winter -->', json.dumps(archive, separators=(',',':')).replace('<',r'\u003c'))
+            initial = {s['id']:s['days'][0] for s in archive['stations']}
+            opening = (f"December 28, 2026 · Saint John {initial['saint-john']['mm']/1000:.3f} m "
+                       f"and Halifax {initial['halifax']['mm']/1000:.3f} m from high to next low.")
+            page = page.replace('<!-- fall-opening -->', opening)
+            source.unlink()
         page = add_search_metadata(page, tool)
         index.write_text(page, encoding="utf-8")
         version_assets(stage)
